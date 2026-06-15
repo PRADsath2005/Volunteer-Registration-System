@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Volunteer Registration System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Volunteer Registration Form</h1>
+
+    <h3>Total Volunteers: <span id="count">0</span></h3>
+
+    <input type="text"
+           id="search"
+           placeholder="Search Volunteer"
+           onkeyup="searchVolunteer()">
+
+    <input type="text"
+           id="name"
+           placeholder="Enter Name">
+
+    <input type="email"
+           id="email"
+           placeholder="Enter Email">
+
+    <input type="text"
+           id="phone"
+           placeholder="Enter Phone Number">
+
+    <input type="text"
+           id="interest"
+           placeholder="Area of Interest">
+
+    <button onclick="registerVolunteer()">
+        Register
+    </button>
+    <button onclick="window.location.href='admin.html'">
+    Open Admin Dashboard
+</button>
+
+    <h2>Registered Volunteers</h2>
+
+    <ul id="volunteerList"></ul>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

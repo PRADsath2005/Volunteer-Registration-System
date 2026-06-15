@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        h1{
+            text-align: center;
+        }
+
+        .card{
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td{
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th{
+            background: green;
+            color: white;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h1>Admin Dashboard</h1>
+
+        <h3>
+            Total Volunteers:
+            <span id="total">0</span>
+        </h3>
+        <button onclick="downloadCSV()">
+    Download Report
+</button>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Interest</th>
+                </tr>
+            </thead>
+
+            <tbody id="tableData">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+<script>
+    function downloadCSV() {
+
+    let csv =
+    "Name,Email,Phone,Interest\n";
+
+    volunteers.forEach(function(v){
+
+        csv +=
+        `${v.name},${v.email},${v.phone},${v.interest}\n`;
+
+    });
+
+    let blob =
+    new Blob([csv], {type:"text/csv"});
+
+    let a =
+    document.createElement("a");
+
+    a.href =
+    URL.createObjectURL(blob);
+
+    a.download =
+    "Volunteer_Report.csv";
+
+    a.click();
+}
+
+let volunteers =
+JSON.parse(localStorage.getItem("volunteers")) || [];
+
+document.getElementById("total").innerText =
+volunteers.length;
+
+let table =
+document.getElementById("tableData");
+
+volunteers.forEach(function(v){
+
+    table.innerHTML +=
+    `<tr>
+        <td>${v.name}</td>
+        <td>${v.email}</td>
+        <td>${v.phone}</td>
+        <td>${v.interest}</td>
+    </tr>`;
+
+});
+
+</script>
+
+
+</body>
+</html>
